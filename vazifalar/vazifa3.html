@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazifa3</title>
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(60,60,60,0.15);
+            padding: 40px 50px;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Pacifico', cursive, Arial;
+            font-size: 2.2rem;
+            color: #2d6a4f;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .timer {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #1b4332;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            transition: color 0.2s;
+        }
+        .timer span {
+            transition: color 0.2s;
+        }
+        .controls {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+        }
+        button {
+            background: linear-gradient(90deg, #43c6ac 0%, #191654 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(60,60,60,0.08);
+            transition: background 0.2s, transform 0.15s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #191654 0%, #43c6ac 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Secundamer</h1>
+        <div class="timer">
+            <span id="seconds">00</span>:<span id="milliseconds">00</span>
+        </div>
+        <div class="controls">
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+    <script>
+        let second = document.getElementById('seconds');
+        let milliseconds = document.getElementById('milliseconds');
+        let start = document.getElementById('start');
+        let stop = document.getElementById('stop');
+        let reset = document.getElementById('reset');
+        let sec = 0;
+        let mil = 0;
+        let timeInterval;
+        let running = false;
+
+        function updateDisplay() {
+            second.textContent = sec < 10 ? '0' + sec : sec;
+            milliseconds.textContent = mil < 10 ? '0' + mil : mil;
+        }
+
+        function time() {
+            mil++;
+            if (mil > 99) {
+                sec++;
+                mil = 0;
+            }
+            updateDisplay();
+        }
+
+        start.addEventListener('click', () => {
+            if (!running) {
+                timeInterval = setInterval(time, 10);
+                running = true;
+            }
+        });
+
+        stop.addEventListener('click', () => {
+            clearInterval(timeInterval);
+            running = false;
+        });
+
+        reset.addEventListener('click', () => {
+            clearInterval(timeInterval);
+            sec = 0;
+            mil = 0;
+            updateDisplay();
+            running = false;
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>
